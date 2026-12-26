@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickZ: grocery ordering on WhatsApp</title>
+<meta name="description" content="Send your grocery list on WhatsApp, see the basket and the full bill, and order when you say so. Free for households. Launching soon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a7a55'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='20' font-weight='bold' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<style>
+:root{--ink:#0d1f1a;--text:#4a5d57;--green:#0a7a55;--deep:#07251e;--mint:#e8f5ee;--line:#e3e9e5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.65 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
+h1{font-size:clamp(36px,5.2vw,58px);font-weight:800}h2{font-size:clamp(28px,3.4vw,38px);font-weight:750}h3{font-size:19px;letter-spacing:-.01em;margin-bottom:8px}
+p{margin:0 0 14px}a{color:var(--green)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--ink);text-decoration:none}
+.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--green);color:#fff;font-style:normal;font-size:19px}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}nav ul a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}nav ul a:hover{color:var(--green)}
+.hero{background:radial-gradient(1000px 500px at 85% 0%,#d9f1e4,transparent),linear-gradient(180deg,#f4faf6,#fff)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:72px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink);margin-bottom:24px}
+.pill b{width:8px;height:8px;border-radius:50%;background:#f0a81c}
+.lead{font-size:20px;max-width:520px;margin-bottom:32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:650;font-size:16px;text-decoration:none;border:1px solid var(--green)}
+.btn.main{background:var(--green);color:#fff}.btn.alt{color:var(--green);background:#fff}
+.facts{display:flex;gap:24px;flex-wrap:wrap;list-style:none;padding:0;margin:32px 0 0;font-size:15px}
+.facts li::before{content:"✓";color:var(--green);font-weight:800;margin-right:8px}
+.phone{position:relative;width:100%;max-width:340px;margin:0 auto;padding:11px;border-radius:54px;background:linear-gradient(145deg,#4a504e,#0c100f 30%,#0c100f 70%,#3b413f);box-shadow:0 40px 70px -25px rgba(7,37,30,.5),inset 0 0 0 2px #6a706e;font:13.5px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#111}
+.phone::before,.phone::after{content:"";position:absolute;width:4px;background:#2a2f2d;border-radius:3px}.phone::before{left:-4px;top:130px;height:110px}.phone::after{right:-4px;top:170px;height:75px}
+.screen{border-radius:44px;overflow:hidden;background:#f6f6f6;display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;align-items:center;padding:11px 22px 5px;font-weight:700;font-size:13px;position:relative}
+.island{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#000}
+.sys{display:flex;gap:6px}.sys svg{width:auto;height:11px;fill:none;stroke:#111;stroke-width:2}.sys rect{stroke-width:1.2}.sys .fill{fill:#111;stroke:none}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 14px 10px 8px;background:#f6f6f6;border-bottom:1px solid #ddd}.bar>.i{color:#007aff}
+.face{width:36px;height:36px;border-radius:50%;background:#0a7a55;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px;flex:none}
+.who{flex:1;line-height:1.2}.who b{display:block;font-size:15px}.who small{color:#777;font-size:11.5px}
+.chat{padding:10px 10px 14px;display:flex;flex-direction:column;gap:7px;background:#efeae2 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22none%22%20stroke%3D%22%23d9cfc3%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2218%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M55%2010h16l-2%2018H57zM60%2010a4%204%200%200%201%208%200M20%2060l10-10%2010%2010-10%2010zM68%2058c10%200%2010%2016%200%2016s-10-16%200-16zM68%2058v-7M44%2036h10M49%2031v10M6%2086h14M84%2034l6%208M80%2088a5%205%200%201%200%20.1%200%22/%3E%3C/svg%3E")}
+.day{align-self:center;background:#fff;color:#667;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:7px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg{position:relative;background:#fff;border-radius:11px;padding:7px 9px;box-shadow:0 1px 1px rgba(0,0,0,.13)}
+.me{align-self:flex-end;background:#d9fdd3;border-top-right-radius:2px;max-width:88%}
+.me::after,.card-msg::before{content:"";position:absolute;top:0;border-top:9px solid #d9fdd3}.me::after{right:-6px;border-right:8px solid transparent}.card-msg::before{left:-6px;border-top-color:#fff;border-left:8px solid transparent}
+.group{max-width:88%;width:88%}.card-msg{padding:3px 3px 0;border-top-left-radius:2px}
+.time{float:right;font-size:10.5px;color:#777;margin:6px 0 -3px 10px}.card-msg .time{margin:3px 6px 4px}
+.tick{width:15px;height:10px;fill:none;stroke:#53bdeb;stroke-width:1.6;vertical-align:-1px}
+.bill{border-radius:9px;overflow:hidden;border:1px solid #eee}.bill div{display:flex;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #eee}
+.bill .h{background:#e8f5ee;font-weight:700}.bill .t{background:#e8f5ee;font-weight:800;color:#05603f;border:0;font-size:14.5px}
+.tap{clear:both;display:flex;justify-content:center;align-items:center;gap:6px;padding:10px;border-top:1px solid #e9e9e9;color:#027eb5;font-weight:600}.tap .i{width:16px;height:16px}
+.input{display:flex;align-items:center;gap:8px;padding:8px 9px 4px;background:#f6f6f6;color:#667}
+.field{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #ddd;border-radius:22px;padding:7px 11px}.field span{flex:1;color:#999}
+.mic{width:38px;height:38px;border-radius:50%;background:#00a884;color:#fff;display:grid;place-items:center;flex:none}
+.home{width:120px;height:5px;border-radius:5px;background:#111;margin:6px auto 8px}
+.caption{text-align:center;font-size:13px;margin:14px 0 0}
+section{padding:88px 0}section.soft{background:#f5f8f6}
+.head{max-width:620px;margin:0 auto 48px;text-align:center}.eyebrow{color:var(--green);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.grid{display:grid;gap:20px}.four{grid-template-columns:repeat(4,1fr)}.three{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}.card p{margin:0;font-size:15.5px}
+.card svg{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--mint);fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
+.num{font-size:13px;font-weight:700;color:var(--green);margin-bottom:4px}
+.narrow{max-width:760px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;color:var(--ink);font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--green);font-size:22px;line-height:1}details[open] summary::after{content:"−"}details p{margin:10px 0 0}
+.privacy{list-style:none;padding:0;margin:0}.privacy li{padding:16px 0;border-bottom:1px solid var(--line)}.privacy b{color:var(--ink)}
+.cta{background:var(--deep);color:#c7dcd3;text-align:center}.cta h2{color:#fff}.cta a{color:#fff}.cta .btn{background:#fff;color:var(--deep);border-color:#fff;margin-top:14px}
+footer{background:var(--deep);color:#9fb9ae;border-top:1px solid #17453a;padding:36px 0;font-size:14px}footer a{color:#fff;text-decoration:none}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}footer p{margin:0 0 6px;max-width:560px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:44px}.four,.three{grid-template-columns:repeat(2,1fr)}section{padding:64px 0}}
+@media(max-width:600px){nav ul{display:none}.four,.three{grid-template-columns:1fr}.lead{font-size:18px}}
+</style>
+</head>
+<body id="top">
+<nav><div class="wrap"><a class="logo" href="#top"><i>Q</i>QuickZ</a><ul><li><a href="#how">How it works</a></li><li><a href="#faq">Questions</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="pill"><b></b>Launching soon</div>
+    <h1>Your grocery list, sent on WhatsApp.</h1>
+    <p class="lead">Type what you need. See the basket and the full bill, fees included. Order only when you say so.</p>
+    <div class="btns"><a class="btn main" href="#how">See how it works</a><a class="btn alt" href="#contact">Get in touch</a></div>
+    <ul class="facts"><li>Free for households</li><li>No new app</li><li>English, हिन्दी, తెలుగు</li></ul>
+  </div>
+  <div>
+    <div class="phone" role="img" aria-label="Illustration of a WhatsApp chat with QuickZ: a shopper sends a list and gets a basket with its total">
+      <div class="screen">
+        <div class="status"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><path d="M1 11V8M6 11V6M11 11V3M16 11V1"/></svg><svg viewBox="0 0 26 12"><rect x="1" y="1" width="21" height="10" rx="3"/><path class="fill" d="M3 3h14v6H3z"/><path d="M24 4v4"/></svg></span></div>
+        <div class="bar"><svg class="i back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg><i class="face">Q</i><div class="who"><b>QuickZ</b><small>Business account</small></div><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 11l6-4v10l-6-4"/></svg><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l3 5-2 2a12 12 0 0 0 7 7l2-2 5 3-2 3c-9 1-17-8-16-16z"/></svg></div>
+        <div class="chat">
+          <div class="day">Today</div>
+          <div class="msg me">milk 1L, 6 eggs, bread<span class="time">9:40 <svg class="tick" viewBox="0 0 18 11" aria-hidden="true"><path d="M1 6l3 3.5L11 2M7 9l1 .8L16 2"/></svg></span></div>
+          <div class="group">
+            <div class="msg card-msg">
+              <div class="bill"><div class="h"><span>Your basket</span><span>₹151</span></div><div class=""><span>Milk 500ml × 2</span><span>₹56</span></div><div class=""><span>Eggs 6 pc × 1</span><span>₹48</span></div><div class=""><span>Bread 400g × 1</span><span>₹40</span></div><div class=""><span>Handling fee</span><span>₹7</span></div><div class="t"><span>To pay</span><span>₹151</span></div></div>
+              <span class="time">9:41</span>
+              <div class="tap"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h9a7 7 0 0 1 7 7v3"/></svg>Review order</div>
+              <div class="tap"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h9a7 7 0 0 1 7 7v3"/></svg>Edit basket</div>
+            </div>
+          </div>
+        </div>
+        <div class="input"><div class="field"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 14q4 4 8 0M9 10h.01M15 10h.01"/></svg><span>Message</span><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11l-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/></svg><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg></div><i class="mic"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4"/></svg></i></div>
+        <div class="home"></div>
+      </div>
+    </div>
+    <p class="caption">Illustration with sample prices.</p>
+  </div>
+</div></header>
+
+<main>
+<section id="how"><div class="wrap">
+  <div class="head"><div class="eyebrow">How it works</div><h2>From list to order in one chat</h2></div>
+  <div class="grid four"><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><div class=num>STEP 1</div><h3>Send your list</h3><p>Type it in English, Hindi or Telugu, the way you would for family.</p></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg><div class=num>STEP 2</div><h3>Check the basket</h3><p>Items, prices and fees in the chat. Change quantities and sizes there.</p></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg><div class=num>STEP 3</div><h3>Compare</h3><p>See what the same basket costs on the apps you have connected.</p></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div class=num>STEP 4</div><h3>Confirm</h3><p>Check the address and total, choose how to pay, and tap to order.</p></div></div>
+</div></section>
+
+<section class="soft"><div class="wrap">
+  <div class="head"><div class="eyebrow">Trust</div><h2>You stay in control</h2></div>
+  <div class="grid three"><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Your account stays yours</h3><p>You sign in on the grocery app’s own page. We never see your OTP or password.</p></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><h3>Nothing without your tap</h3><p>No order is placed until you confirm. If the total changes, we ask again.</p></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></svg><h3>Delivered by the app</h3><p>The app you order from sells and delivers, and handles cancellations and refunds.</p></div></div>
+</div></section>
+
+<section id="faq"><div class="wrap narrow">
+  <div class="head"><div class="eyebrow">Questions</div><h2>Good to know</h2></div>
+  <details><summary>Do I need to install anything?</summary><p>No. QuickZ is designed to work inside WhatsApp.</p></details><details><summary>What does it cost?</summary><p>QuickZ is free for households. You pay the grocery app for your order, at its prices and fees.</p></details><details><summary>Which grocery apps will it work with?</summary><p>We are working towards Swiggy Instamart and Zepto and are seeking their approval.</p></details><details><summary>Can I use it now?</summary><p>Not yet. QuickZ is a prototype and is not open to the public.</p></details><details><summary>Who handles refunds?</summary><p>The grocery app you ordered from. QuickZ cannot cancel orders or give refunds.</p></details>
+</div></section>
+
+<section id="privacy" class="soft"><div class="wrap narrow">
+  <div class="head"><div class="eyebrow">Privacy</div><h2>How your information is handled</h2><p>This describes how the QuickZ service is designed to work.</p></div>
+  <ul class="privacy">
+      <li><b>What we keep:</b> your phone number, language, saved lists, brand choices, the basket you are working on, and a record of orders placed through us, including the grocery app’s reply to each order, which may contain your name.</li>
+      <li><b>Addresses:</b> they are saved in your grocery app account. We also keep a copy of address details, and the name and phone number on a new address, with your chat data.</li>
+      <li><b>Sign-ins:</b> the access token from a grocery app is stored encrypted. Disconnecting an app removes it.</li>
+      <li><b>Usage records:</b> items, totals, choices and errors, stored against a random ID rather than your phone number. These do not include the full text of your messages. Deleted after 90 days.</li>
+      <li><b>Who receives data:</b> WhatsApp carries the chat, and the grocery apps you connect receive your searches, cart and orders. If AI list reading is switched on, the text of your messages is also sent to Anthropic, the provider of that AI. We do not sell your data.</li>
+      <li><b>Deletion:</b> write to <a href="mailto:vvinodgopal@gmail.com">vvinodgopal@gmail.com</a> and we will delete your information.</li>
+    </ul>
+</div></section>
+
+<section id="contact" class="cta"><div class="wrap">
+  <h2>Talk to us</h2>
+  <p>Partners, early households and anyone curious are welcome to write.</p>
+  <a class="btn" href="mailto:vvinodgopal@gmail.com">Email us</a>
+  <p style="margin-top:28px">Vinod Gopal<br><a href="mailto:vvinodgopal@gmail.com">vvinodgopal@gmail.com</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="logo" style="color:#fff;margin-bottom:10px" href="#top"><i>Q</i>QuickZ</a><p>QuickZ is independent. It is not affiliated with or endorsed by Swiggy, Zepto or WhatsApp. Their names belong to their owners.</p></div>
+  <div><p>© 2026 Vinod Gopal</p><p><a href="#privacy">Privacy</a> · <a href="#contact">Contact</a></p></div>
+</div></footer>
+</body>
+</html>
